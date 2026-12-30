@@ -83,9 +83,3 @@
 #define BOARD_PIN_LCD_BL        UINT16_MAX
 #define BOARD_LCD_BL_ACTIVE_LOW 0
 /* No ST7789/LCD SPI interface is present on ZeroX32. */
-#define BOARD_PIN_LCD_MOSI    UINT16_MAX
-#define BOARD_PIN_LCD_SCLK    UINT16_MAX
-#define BOARD_PIN_LCD_DC      UINT16_MAX
-#define BOARD_PIN_LCD_CS      UINT16_MAX
-#define BOARD_PIN_LCD_RST     UINT16_MAX
-#define BOARD_PIN_LCD_BL      UINT16_MAX
