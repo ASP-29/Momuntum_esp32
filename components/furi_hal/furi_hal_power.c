@@ -31,6 +31,11 @@
 
 #define TAG "FuriHalPower"
 
+/* Virtual capacity used when no dedicated fuel gauge is fitted. */
+#ifndef FURI_HAL_POWER_VIRTUAL_CAPACITY_MAH
+#define FURI_HAL_POWER_VIRTUAL_CAPACITY_MAH 2000U
+#endif
+
 #define FURI_HAL_POWER_USB_PRESENT_THRESHOLD_V  (4.6f)
 #define FURI_HAL_POWER_LOW_BATTERY_THRESHOLD_V  (3.35f)
 #define FURI_HAL_POWER_EMPTY_BATTERY_VOLTAGE_V  (3.27f)
