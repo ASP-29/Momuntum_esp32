@@ -32,6 +32,10 @@ static i2s_chan_handle_t mic_rx_handle = NULL;
 static uint32_t mic_sample_rate = 0;
 
 bool furi_hal_mic_start(uint32_t sample_rate) {
+#if !BOARD_HAS_MIC
+    (void)sample_rate;
+    return false;
+#else
     if(mic_rx_handle) {
         FURI_LOG_W(TAG, "already running");
         return false;
@@ -88,6 +92,7 @@ bool furi_hal_mic_start(uint32_t sample_rate) {
     mic_sample_rate = sample_rate;
     FURI_LOG_I(TAG, "capture started at %lu Hz", (unsigned long)sample_rate);
     return true;
+#endif
 }
 
 void furi_hal_mic_stop(void) {
