@@ -2233,4 +2233,11 @@ FuriHalNfcError furi_hal_nfc_pn532_mf_auth(uint8_t b, const uint8_t* k, uint8_t 
 bool furi_hal_nfc_pn532_mf_is_authed(void) { return false; }
 void furi_hal_nfc_pn532_mf_deauth(void) {}
 
+/* NFC emulation API stub. Applications can link on boards without NFC; the
+ * operation remains unavailable and never touches an unconfigured bus. */
+void furi_hal_nfc_emu_set_apdu_handler(FuriHalNfcApduHandler handler, void* context) {
+    UNUSED(handler);
+    UNUSED(context);
+}
+
 #endif /* BOARD_HAS_NFC */
