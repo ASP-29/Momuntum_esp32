@@ -1,4 +1,5 @@
 #include <furi.h>
+#include <board.h>
 #include <furi_hal.h>
 #include <applications.h>
 #include <assets_icons.h>
@@ -2342,3 +2343,17 @@ int32_t momentum_app(void* p) {
     momentum_settings_app_free(app);
     return 0;
 }
+
+
+/* The DIY profile keeps Momentum settings UI/API linkable even without a
+ * Sub-GHz transceiver. These fallbacks report the feature as disabled. */
+#if !BOARD_HAS_SUBGHZ
+bool subghz_extended_range_load(void) {
+    return false;
+}
+
+bool subghz_extended_range_save(bool enabled) {
+    UNUSED(enabled);
+    return false;
+}
+#endif
