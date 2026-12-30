@@ -111,8 +111,7 @@ _release_build = os.environ.get("MOMENTUM_RELEASE_BUILD", "") not in ("", "0")
 
 if _board == "DIY":
     # ZeroX32 is ESP32-S3 with USB-OTG and the six-button interface.
-    # RF/NFC/IR apps remain excluded until their Momentum HAL pin drivers
-    # are integrated for this board profile.
+    # ZeroX32 has dedicated IR GPIOs and NRF24 on the shared SPI2 bus.
     APPS.extend(["momentum_app", "macro_pad", "u2f"])
 
 if _board == "lilygo_t_embed_cc1101":
