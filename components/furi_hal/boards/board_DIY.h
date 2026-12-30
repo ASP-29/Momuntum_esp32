@@ -62,7 +62,7 @@
 #define BOARD_HAS_IBUTTON     0
 #define BOARD_HAS_RFID        0
 #define BOARD_HAS_NFC         0
-#define BOARD_HAS_SUBGHZ      0
+#define BOARD_HAS_SUBGHZ      1
 #define BOARD_HAS_NRF24       1
 
 /* Audio input is not wired on this ZeroX32 profile. */
