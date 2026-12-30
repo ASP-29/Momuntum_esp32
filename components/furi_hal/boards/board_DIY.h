@@ -9,6 +9,8 @@
 
 #pragma once
 
+#include <stdint.h>
+
 /* ---- Board metadata ---- */
 #define BOARD_NAME          "ZeroX32"
 #define BOARD_ID            "zerox32"
@@ -56,6 +58,30 @@
 #define BOARD_HAS_SUBGHZ      0
 #define BOARD_HAS_NRF24       0
 
+/* Unused resources: ZeroX32 uses an I2C OLED and has no LCD SPI panel. */
+#define BOARD_PIN_SD_CS         UINT16_MAX
+#define BOARD_PIN_SD_MISO       UINT16_MAX
+#define BOARD_PIN_TOUCH_SCL     UINT16_MAX
+#define BOARD_PIN_TOUCH_SDA     UINT16_MAX
+#define BOARD_PIN_TOUCH_RST     UINT16_MAX
+#define BOARD_PIN_TOUCH_INT     UINT16_MAX
+#define BOARD_TOUCH_I2C_ADDR    0x00
+#define BOARD_TOUCH_I2C_PORT    I2C_NUM_0
+#define BOARD_TOUCH_I2C_FREQ_HZ 0
+#define BOARD_TOUCH_I2C_TIMEOUT 0
+#define BOARD_PIN_CC1101_SCK    UINT16_MAX
+#define BOARD_PIN_CC1101_CSN    UINT16_MAX
+#define BOARD_PIN_CC1101_MISO   UINT16_MAX
+#define BOARD_PIN_CC1101_MOSI   UINT16_MAX
+#define BOARD_PIN_CC1101_GDO0   UINT16_MAX
+#define BOARD_PIN_CC1101_GDO2   UINT16_MAX
+#define BOARD_PIN_LCD_MOSI      UINT16_MAX
+#define BOARD_PIN_LCD_SCLK      UINT16_MAX
+#define BOARD_PIN_LCD_DC        UINT16_MAX
+#define BOARD_PIN_LCD_CS        UINT16_MAX
+#define BOARD_PIN_LCD_RST       UINT16_MAX
+#define BOARD_PIN_LCD_BL        UINT16_MAX
+#define BOARD_LCD_BL_ACTIVE_LOW 0
 /* No ST7789/LCD SPI interface is present on ZeroX32. */
 #define BOARD_PIN_LCD_MOSI    UINT16_MAX
 #define BOARD_PIN_LCD_SCLK    UINT16_MAX
