@@ -16,6 +16,10 @@
 
 static const char* TAG = "BQ27220";
 
+#ifndef BQ27220_ADDR
+#define BQ27220_ADDR 0x55
+#endif
+
 /* Registers */
 #define BQ27220_REG_TEMP        0x06
 #define BQ27220_REG_VOLT        0x08
@@ -68,6 +72,11 @@ static uint16_t bq27220_read_word(uint8_t reg) {
 }
 
 bool furi_hal_bq27220_init(void) {
+#if !BOARD_HAS_BQ27220
+    bq27220_initialized = true;
+    bq27220_present = false;
+    return false;
+#else
     if(bq27220_initialized) return bq27220_present;
 
     bq27220_initialized = true;
@@ -98,6 +107,7 @@ bool furi_hal_bq27220_init(void) {
         voltage, pct, design_cap);
 
     return bq27220_present;
+#endif
 }
 
 bool furi_hal_bq27220_is_present(void) {
