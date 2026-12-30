@@ -46,7 +46,7 @@
 
 /* ---- Features confirmed for this first hardware profile ---- */
 #define BOARD_HAS_TOUCH       0
-#define BOARD_HAS_SD_CARD     0
+#define BOARD_HAS_SD_CARD     1
 #define BOARD_HAS_BLE         1
 #define BOARD_HAS_RGB_LED     0
 #define BOARD_HAS_VIBRO       0
@@ -62,16 +62,32 @@
 #define BOARD_HAS_IBUTTON     0
 #define BOARD_HAS_RFID        0
 #define BOARD_HAS_NFC         0
-#define BOARD_HAS_SUBGHZ      0
-#define BOARD_HAS_NRF24       0
+#define BOARD_HAS_SUBGHZ      1
+#define BOARD_HAS_NRF24       1
 
 /* Audio input is not wired on this ZeroX32 profile. */
 #define BOARD_PIN_MIC_CLK      UINT16_MAX
 #define BOARD_PIN_MIC_DATA     UINT16_MAX
 
+/* ---- SPI buses ---- */
+/* SPI2: shared CC1101 + NRF24 */
+#define BOARD_CC1101_SPI_SHARED 1
+#define BOARD_PIN_CC1101_SCK    14
+#define BOARD_PIN_CC1101_MOSI   13
+#define BOARD_PIN_CC1101_MISO   12
+#define BOARD_PIN_CC1101_CSN    10
+#define BOARD_PIN_CC1101_GDO0   11
+#define BOARD_PIN_CC1101_GDO2   9
+#define BOARD_PIN_NRF24_CSN     3
+#define BOARD_PIN_NRF24_CE      46
+
+/* SPI3: dedicated microSD bus */
+#define BOARD_PIN_SD_SCK        15
+#define BOARD_PIN_SD_MOSI       16
+#define BOARD_PIN_SD_MISO       7
+#define BOARD_PIN_SD_CS         5
+
 /* Unused resources: ZeroX32 uses an I2C OLED and has no LCD SPI panel. */
-#define BOARD_PIN_SD_CS         UINT16_MAX
-#define BOARD_PIN_SD_MISO       UINT16_MAX
 #define BOARD_PIN_TOUCH_SCL     UINT16_MAX
 #define BOARD_PIN_TOUCH_SDA     UINT16_MAX
 #define BOARD_PIN_TOUCH_RST     UINT16_MAX
@@ -80,12 +96,6 @@
 #define BOARD_TOUCH_I2C_PORT    I2C_NUM_0
 #define BOARD_TOUCH_I2C_FREQ_HZ 0
 #define BOARD_TOUCH_I2C_TIMEOUT 0
-#define BOARD_PIN_CC1101_SCK    UINT16_MAX
-#define BOARD_PIN_CC1101_CSN    UINT16_MAX
-#define BOARD_PIN_CC1101_MISO   UINT16_MAX
-#define BOARD_PIN_CC1101_MOSI   UINT16_MAX
-#define BOARD_PIN_CC1101_GDO0   UINT16_MAX
-#define BOARD_PIN_CC1101_GDO2   UINT16_MAX
 #define BOARD_PIN_LCD_MOSI      UINT16_MAX
 #define BOARD_PIN_LCD_SCLK      UINT16_MAX
 #define BOARD_PIN_LCD_DC        UINT16_MAX
