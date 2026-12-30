@@ -3,7 +3,7 @@
  * SD Card HAL for ESP32-C6 (Waveshare ESP32-C6-LCD-1.9)
  *
  * Uses ESP-IDF SDSPI driver + raw FatFs diskio registration.
- * Shares SPI2_HOST with the display (CS-based device selection).
+ * Uses a dedicated SPI3_HOST bus on ZeroX32; RF devices use SPI2_HOST.
  */
 
 #include "furi_hal_sd.h"
@@ -26,8 +26,8 @@
 static const char* TAG = "FuriHalSd";
 
 #define SD_FATFS_DRIVE "0:"
-#define SD_SPI_HOST    SPI2_HOST
-#define SD_MAX_FREQ    (20 * 1000) /* 20 MHz — conservative for shared bus */
+#define SD_SPI_HOST    SPI3_HOST
+#define SD_MAX_FREQ    (20 * 1000) /* 20 MHz */
 #define SD_BOUNCE_SECTORS 2 /* 1 KiB persistent DMA bounce buffer */
 
 static sdmmc_card_t* sd_card = NULL;
@@ -38,6 +38,7 @@ static bool sd_disk_status_check = false;
 static bool sd_mounted = false;
 static const BYTE sd_pdrv = 0;
 static uint8_t* sd_bounce_buf = NULL;
+static bool sd_bus_initialized = false;
 
 static bool sd_ensure_bounce_buf(void) {
     if(sd_bounce_buf) return true;
@@ -102,16 +103,6 @@ static esp_err_t sd_write_bounced(const BYTE* buff, DWORD sector, UINT count) {
     return ESP_OK;
 }
 
-static bool sd_host_conflicts_with(const FuriHalSpiBus* bus) {
-    if(!bus || !bus->initialized) return false;
-
-    /* No conflict if bus shares the same SPI host (CS-based multiplexing) */
-    if(bus->host_id == SD_SPI_HOST) return false;
-
-    return bus->mosi_pin == gpio_sdcard_miso.pin || bus->miso_pin == gpio_sdcard_miso.pin ||
-           bus->mosi_pin == gpio_sdcard_cs.pin || bus->miso_pin == gpio_sdcard_cs.pin ||
-           bus->sck_pin == gpio_sdcard_cs.pin;
-}
 
 static uint16_t sd_read_le16(const uint8_t* data) {
     return (uint16_t)data[0] | ((uint16_t)data[1] << 8);
@@ -538,6 +529,14 @@ static void sd_release_host(void) {
 
     sdspi_host_deinit();
 
+    if(sd_bus_initialized) {
+        esp_err_t free_err = spi_bus_free(SD_SPI_HOST);
+        if(free_err != ESP_OK && free_err != ESP_ERR_INVALID_STATE) {
+            ESP_LOGW(TAG, "SPI3 bus free failed: %s", esp_err_to_name(free_err));
+        }
+        sd_bus_initialized = false;
+    }
+
     free(sd_card);
     sd_card = NULL;
     sd_initialized = false;
@@ -550,17 +549,31 @@ static bool sd_prepare_card(void) {
         return true;
     }
 
-    if(sd_host_conflicts_with(&furi_hal_spi_bus_external) ||
-       sd_host_conflicts_with(&furi_hal_spi_bus_subghz)) {
-        ESP_LOGW(
-            TAG,
-            "Skipping SD init because SPI2_HOST is reserved for the external CC1101 pin set");
-        return false;
-    }
-
     sd_release_host();
 
-    ESP_LOGI(TAG, "Initializing SD card on SPI2_HOST, CS=GPIO%d", gpio_sdcard_cs.pin);
+    ESP_LOGI(
+        TAG,
+        "Initializing SD card on dedicated SPI3_HOST: SCK=%d MOSI=%d MISO=%d CS=%d",
+        gpio_sdcard_sck.pin,
+        gpio_sdcard_mosi.pin,
+        gpio_sdcard_miso.pin,
+        gpio_sdcard_cs.pin);
+
+    spi_bus_config_t bus_cfg = {
+        .mosi_io_num = gpio_sdcard_mosi.pin,
+        .miso_io_num = gpio_sdcard_miso.pin,
+        .sclk_io_num = gpio_sdcard_sck.pin,
+        .quadwp_io_num = -1,
+        .quadhd_io_num = -1,
+        .max_transfer_sz = 4096,
+    };
+
+    esp_err_t ret = spi_bus_initialize(SD_SPI_HOST, &bus_cfg, SPI_DMA_CH_AUTO);
+    if(ret != ESP_OK) {
+        ESP_LOGE(TAG, "SPI3 bus init failed: %s", esp_err_to_name(ret));
+        return false;
+    }
+    sd_bus_initialized = true;
 
     sdspi_device_config_t dev_cfg = SDSPI_DEVICE_CONFIG_DEFAULT();
     dev_cfg.host_id = SD_SPI_HOST;
@@ -582,7 +595,13 @@ static bool sd_prepare_card(void) {
         dev_cfg.gpio_int,
         host.max_freq_khz);
 
-    esp_err_t ret = ESP_OK;
+    ret = sdspi_host_init();
+    if(ret != ESP_OK) {
+        ESP_LOGE(TAG, "SDSPI host init failed: %s", esp_err_to_name(ret));
+        sd_release_host();
+        return false;
+    }
+
     furi_hal_spi_bus_lock();
     do {
         ret = sdspi_host_init();
