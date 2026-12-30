@@ -22,6 +22,7 @@
 #include <esp_memory_utils.h>
 #include <sdmmc_cmd.h>
 #include <driver/sdspi_host.h>
+#include <driver/spi_master.h>
 
 static const char* TAG = "FuriHalSd";
 
