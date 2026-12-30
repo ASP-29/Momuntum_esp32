@@ -3,6 +3,7 @@
  * mjs-based js_app). See bruce_js_app() for the file-loading/menu-launch
  * entry point and gen/bruce_stdlib_gen.c for the native binding table. */
 #include <furi.h>
+#include <board.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <math.h>
@@ -311,6 +312,7 @@ static JSValue native_subghz_is_frequency_valid(JSContext* ctx, JSValue* this_va
         JS_ToUint32(ctx, &freq, argv[0]);
     }
 
+#if BOARD_HAS_SUBGHZ
     subghz_devices_init();
     const SubGhzDevice* device = radio_device_loader_set(NULL, SubGhzRadioDeviceTypeExternalCC1101);
     bool valid = device ? subghz_devices_is_frequency_valid(device, freq) : false;
@@ -319,6 +321,10 @@ static JSValue native_subghz_is_frequency_valid(JSContext* ctx, JSValue* this_va
     }
     subghz_devices_deinit();
     return JS_NewBool(valid);
+#else
+    UNUSED(freq);
+    return JS_NewBool(false);
+#endif
 }
 
 /* gpio.pinMode/digitalWrite/digitalRead -- Phase 3's first "hard namespace"
