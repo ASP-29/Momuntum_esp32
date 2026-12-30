@@ -3,7 +3,13 @@ if(NOT DEFINED FLIPPER_BOARD)
     set(FLIPPER_BOARD "waveshare_c6_1.9" CACHE STRING "Target board")
 endif()
 
-set(TARGET_INPUT_DIR "${CMAKE_CURRENT_LIST_DIR}/../../targets/${FLIPPER_BOARD}")
+# The ZeroX32 board profile is named DIY; its six-button implementation
+# is kept in the existing diybuttons target directory.
+if(FLIPPER_BOARD STREQUAL "DIY")
+    set(TARGET_INPUT_DIR "${CMAKE_CURRENT_LIST_DIR}/../../targets/diybuttons")
+else()
+    set(TARGET_INPUT_DIR "${CMAKE_CURRENT_LIST_DIR}/../../targets/${FLIPPER_BOARD}")
+endif()
 
 if(NOT EXISTS "${TARGET_INPUT_DIR}/target_input.c")
     message(FATAL_ERROR "No target_input.c found for board '${FLIPPER_BOARD}' at ${TARGET_INPUT_DIR}")
