@@ -43,6 +43,7 @@ DEFAULT_DURATION = 8.0
 BOARDS = {
     "t_embed":           ("lilygo_t_embed_cc1101", "esp32s3", "build_t_embed"),
     "esp32s3":           ("esp32s3_generic",       "esp32s3", "build_s3"),
+    "DIY":               ("DIY",                   "esp32s3", "build_DIY"),
     "waveshare_c6":      ("waveshare_c6_1.9",      "esp32c6", "build_waveshare_c6"),
     "waveshare_c6_1.9":  ("waveshare_c6_1.9",      "esp32c6", "build_waveshare_c6"),
     "waveshare_c6_1.47": ("waveshare_c6_1.47",     "esp32c6", "build_waveshare_c6_1.47"),
@@ -224,7 +225,7 @@ def cmd_cross_build(args):
     the shared root sdkconfig and breaks both builds.
     """
     esp_idf_dir = get_esp_idf_dir()
-    default_boards = ["t_embed", "esp32s3", "waveshare_c6_1.9", "waveshare_c6_1.47"]
+    default_boards = ["t_embed", "esp32s3", "DIY", "waveshare_c6_1.9", "waveshare_c6_1.47"]
     boards_to_build = args.boards if args.boards else default_boards
 
     print(f"[cross-build] Building {len(boards_to_build)} board(s): "
