@@ -51,12 +51,17 @@
 #define BOARD_HAS_RGB_LED     0
 #define BOARD_HAS_VIBRO       0
 #define BOARD_HAS_SPEAKER     0
+#define BOARD_HAS_MIC         0
 #define BOARD_HAS_IR          0
 #define BOARD_HAS_IBUTTON     0
 #define BOARD_HAS_RFID        0
 #define BOARD_HAS_NFC         0
 #define BOARD_HAS_SUBGHZ      0
 #define BOARD_HAS_NRF24       0
+
+/* Audio input is not wired on this ZeroX32 profile. */
+#define BOARD_PIN_MIC_CLK      UINT16_MAX
+#define BOARD_PIN_MIC_DATA     UINT16_MAX
 
 /* Unused resources: ZeroX32 uses an I2C OLED and has no LCD SPI panel. */
 #define BOARD_PIN_SD_CS         UINT16_MAX
