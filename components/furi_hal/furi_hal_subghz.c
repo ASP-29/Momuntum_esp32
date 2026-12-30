@@ -462,6 +462,12 @@ const GpioPin* furi_hal_subghz_get_data_gpio(void) {
 }
 
 void furi_hal_subghz_init(void) {
+#if !BOARD_HAS_SUBGHZ
+    furi_hal_subghz.connected = false;
+    furi_hal_subghz.state = FuriHalSubGhzStateIdle;
+    ESP_LOGI(TAG, "Sub-GHz disabled for %s (no CC1101 configured)", BOARD_NAME);
+    return;
+#else
     /* Note: BOARD_PIN_PWR_EN is set in furi_hal_init_early() */
 
 #if defined(BOARD_PIN_CC1101_SW0) && defined(BOARD_PIN_CC1101_SW1) && \
@@ -481,6 +487,7 @@ void furi_hal_subghz_init(void) {
     furi_hal_subghz.connected = furi_hal_subghz_probe_read(&probe, true);
     furi_hal_subghz_log_probe(&probe, furi_hal_subghz.connected);
     furi_hal_subghz.state = FuriHalSubGhzStateIdle;
+#endif /* BOARD_HAS_SUBGHZ */
 }
 
 void furi_hal_subghz_sleep(void) {
