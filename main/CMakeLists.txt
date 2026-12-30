@@ -16,9 +16,10 @@ if(NOT DEFINED FLIPPER_BOARD)
 endif()
 
 if(NOT CMAKE_BUILD_EARLY_EXPANSION AND
-   NOT FLIPPER_BOARD STREQUAL "lilygo_t_embed_cc1101")
+   NOT FLIPPER_BOARD STREQUAL "lilygo_t_embed_cc1101" AND
+   NOT FLIPPER_BOARD STREQUAL "DIY")
     message(FATAL_ERROR
-        "This Momentum port supports only FLIPPER_BOARD=lilygo_t_embed_cc1101")
+        "This Momentum port supports FLIPPER_BOARD=lilygo_t_embed_cc1101 or DIY")
 endif()
 
 set(ENV{FLIPPER_BOARD} "${FLIPPER_BOARD}")
