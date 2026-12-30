@@ -67,6 +67,10 @@ static bool bq25896_write_reg(uint8_t reg, uint8_t val) {
 }
 
 bool furi_hal_bq25896_init(void) {
+#if !BOARD_HAS_BQ25896
+    bq25896_present = false;
+    return false;
+#else
     /* I2C bus assumed already initialized by BQ27220 */
 
     /* Read device ID to check presence */
@@ -124,6 +128,7 @@ bool furi_hal_bq25896_init(void) {
              (reg04 & 0x7F) * 64, /* ICHG formula */
              (reg05 & 0x0F) * 64 + 64 /* ITERM formula */);
     return true;
+#endif
 }
 
 bool furi_hal_bq25896_is_present(void) {
