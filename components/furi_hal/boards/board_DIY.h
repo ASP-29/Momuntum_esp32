@@ -58,7 +58,7 @@
 #define BOARD_HAS_MIC         0
 #define BOARD_HAS_BQ27220     0
 #define BOARD_HAS_BQ25896     0
-#define BOARD_HAS_IR          0
+#define BOARD_HAS_IR          1
 #define BOARD_HAS_IBUTTON     0
 #define BOARD_HAS_RFID        0
 #define BOARD_HAS_NFC         0
@@ -68,6 +68,10 @@
 /* Audio input is not wired on this ZeroX32 profile. */
 #define BOARD_PIN_MIC_CLK      UINT16_MAX
 #define BOARD_PIN_MIC_DATA     UINT16_MAX
+
+/* ---- Infrared ---- */
+#define BOARD_PIN_IR_TX         41
+#define BOARD_PIN_IR_RX         42
 
 /* ---- SPI buses ---- */
 /* SPI2: shared CC1101 + NRF24 */
