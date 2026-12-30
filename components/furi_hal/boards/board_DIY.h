@@ -52,6 +52,7 @@
 #define BOARD_HAS_VIBRO       0
 #define BOARD_HAS_SPEAKER     0
 #define BOARD_HAS_MIC         0
+#define BOARD_HAS_BQ27220     0
 #define BOARD_HAS_IR          0
 #define BOARD_HAS_IBUTTON     0
 #define BOARD_HAS_RFID        0
