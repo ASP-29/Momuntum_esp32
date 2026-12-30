@@ -51,6 +51,10 @@
 #define BOARD_HAS_RGB_LED     0
 #define BOARD_HAS_VIBRO       0
 #define BOARD_HAS_SPEAKER     0
+/* No I2S speaker is wired on this board; sentinel pins keep shared audio code buildable. */
+#define BOARD_PIN_SPEAKER_WCLK UINT16_MAX
+#define BOARD_PIN_SPEAKER_BCLK UINT16_MAX
+#define BOARD_PIN_SPEAKER_DOUT UINT16_MAX
 #define BOARD_HAS_MIC         0
 #define BOARD_HAS_BQ27220     0
 #define BOARD_HAS_BQ25896     0
