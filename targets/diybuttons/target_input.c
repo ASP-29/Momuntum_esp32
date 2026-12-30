@@ -1,3 +1,4 @@
+/*
  * @file target_input.c
  * Input driver: 6 GPIO buttons
 
