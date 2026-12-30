@@ -605,9 +605,6 @@ static bool sd_prepare_card(void) {
 
     furi_hal_spi_bus_lock();
     do {
-        ret = sdspi_host_init();
-        if(ret != ESP_OK) break;
-
         ret = sdspi_host_init_device(&dev_cfg, &sd_handle);
         if(ret != ESP_OK) break;
 
