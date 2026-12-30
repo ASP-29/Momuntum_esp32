@@ -100,14 +100,20 @@ APPS = [
 
 # Boards without NFC / IR hardware – exclude the corresponding apps
 _board = os.environ.get("FLIPPER_BOARD", "")
-_boards_without_nfc = {"waveshare_c6", "waveshare_c6_1.9", "waveshare_c6_1.47"}
-_boards_without_ir = {"waveshare_c6", "waveshare_c6_1.9", "waveshare_c6_1.47"}
+_boards_without_nfc = {"waveshare_c6", "waveshare_c6_1.9", "waveshare_c6_1.47", "DIY"}
+_boards_without_ir = {"waveshare_c6", "waveshare_c6_1.9", "waveshare_c6_1.47", "DIY"}
 
 # Public release builds leave Dual Boot out of the image entirely. Hiding it in
 # settings is right for a personal build, but a released firmware should not
 # carry an app that reboots the board into other firmware at all -- and the
 # release partition table has no ota_0 for it to target anyway.
 _release_build = os.environ.get("MOMENTUM_RELEASE_BUILD", "") not in ("", "0")
+
+if _board == "DIY":
+    # ZeroX32 is ESP32-S3 with USB-OTG and the six-button interface.
+    # RF/NFC/IR apps remain excluded until their Momentum HAL pin drivers
+    # are integrated for this board profile.
+    APPS.extend(["momentum_app", "macro_pad", "u2f"])
 
 if _board == "lilygo_t_embed_cc1101":
     APPS.append("momentum_app")
@@ -137,11 +143,11 @@ if _board in _boards_without_nfc:
 
 # waveshare_c6_1.9: external CC1101 module wired up (pins in board_waveshare_c6_1.9.h,
 # BOARD_HAS_SUBGHZ=1) → SubGHz built in. 1.47 has no module → stays excluded.
-_boards_without_subghz = {"waveshare_c6_1.47"}
+_boards_without_subghz = {"waveshare_c6_1.47", "DIY"}
 
 # NRF24 plugs into the LORA slot (T-Embed CC1101). Boards without the slot
 # don't have the required pin defines.
-_boards_without_nrf24 = {"waveshare_c6", "waveshare_c6_1.9", "waveshare_c6_1.47"}
+_boards_without_nrf24 = {"waveshare_c6", "waveshare_c6_1.9", "waveshare_c6_1.47", "DIY"}
 
 if _board in _boards_without_ir:
     APPS = [a for a in APPS if a not in ("infrared", "js_infrared")]
