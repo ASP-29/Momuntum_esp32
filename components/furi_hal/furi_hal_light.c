@@ -41,6 +41,7 @@ static led_strip_handle_t led_strip = NULL;
 static uint8_t led_r = 0, led_g = 0, led_b = 0;
 #endif
 
+#if !defined(BOARD_DISPLAY_SH1106)
 static uint32_t furi_hal_light_backlight_duty_from_value(uint8_t value) {
 #if BOARD_LCD_BL_ACTIVE_LOW
     /* Active-low backlight (e.g. P-channel high-side switch) */
@@ -49,6 +50,7 @@ static uint32_t furi_hal_light_backlight_duty_from_value(uint8_t value) {
     return value;
 #endif
 }
+#endif /* !BOARD_DISPLAY_SH1106 */
 
 #ifdef BOARD_PIN_WS2812_DATA
 static void furi_hal_light_ws2812_push(void) {
