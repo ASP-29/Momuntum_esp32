@@ -101,6 +101,10 @@ static bool touch_read_point(uint8_t* finger_count, uint16_t* x, uint16_t* y) {
 }
 
 void furi_hal_touch_init(void) {
+#if !BOARD_HAS_TOUCH
+    ESP_LOGI(TAG, "Touch input disabled for %s", BOARD_NAME);
+    return;
+#else
     ESP_LOGI(TAG, "Initializing %s touch controller", TOUCH_CHIP_NAME);
 
     /* Pulse the touch controller's reset line before talking to it. The
@@ -185,6 +189,7 @@ bool furi_hal_touch_is_pressed(void) {
     }
     return (finger_count > 0);
 }
+#endif /* BOARD_HAS_TOUCH */
 
 void furi_hal_touch_get_xy(uint16_t* x, uint16_t* y) {
     *x = 0;
