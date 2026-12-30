@@ -491,6 +491,9 @@ void furi_hal_subghz_init(void) {
 }
 
 void furi_hal_subghz_sleep(void) {
+#if !BOARD_HAS_SUBGHZ
+    return;
+#else
     if(furi_hal_subghz.state == FuriHalSubGhzStateInit) furi_hal_subghz_init();
 
     furi_hal_spi_acquire(&furi_hal_spi_bus_handle_subghz);
@@ -498,6 +501,7 @@ void furi_hal_subghz_sleep(void) {
     cc1101_shutdown(&furi_hal_spi_bus_handle_subghz);
     furi_hal_spi_release(&furi_hal_spi_bus_handle_subghz);
     furi_hal_subghz.state = FuriHalSubGhzStateIdle;
+#endif /* BOARD_HAS_SUBGHZ */
 }
 
 void furi_hal_subghz_dump_state(void) {
