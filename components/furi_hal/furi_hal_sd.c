@@ -622,6 +622,9 @@ void furi_hal_sd_presence_init(void) {
 }
 
 bool furi_hal_sd_is_present(void) {
+#if !BOARD_HAS_SD_CARD
+    return false;
+#else
     if(sd_host_conflicts_with(&furi_hal_spi_bus_external) ||
        sd_host_conflicts_with(&furi_hal_spi_bus_subghz)) {
         return false;
@@ -629,11 +632,17 @@ bool furi_hal_sd_is_present(void) {
 
     /* Without a detect pin, try init on demand and let the mount logic decide. */
     return true;
+#endif /* BOARD_HAS_SD_CARD */
 }
 
 FuriStatus furi_hal_sd_init(bool power_reset) {
+#if !BOARD_HAS_SD_CARD
+    (void)power_reset;
+    return FuriStatusError;
+#else
     (void)power_reset;
     return sd_prepare_card() ? FuriStatusOk : FuriStatusError;
+#endif /* BOARD_HAS_SD_CARD */
 }
 
 FuriStatus furi_hal_sd_get_card_state(void) {
@@ -674,6 +683,9 @@ uint8_t furi_hal_sd_max_mount_retry_count(void) {
 }
 
 bool furi_hal_sd_mount(void) {
+#if !BOARD_HAS_SD_CARD
+    return false;
+#else
     if(sd_mounted) return true;
     if(!sd_prepare_card()) return false;
 
@@ -686,6 +698,7 @@ bool furi_hal_sd_mount(void) {
     sd_mounted = true;
     ESP_LOGI(TAG, "SD card mounted at " SD_FATFS_DRIVE);
     return true;
+#endif /* BOARD_HAS_SD_CARD */
 }
 
 bool furi_hal_sd_unmount(void) {
