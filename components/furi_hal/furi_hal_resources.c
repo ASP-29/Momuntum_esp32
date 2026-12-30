@@ -24,6 +24,8 @@ const GpioPin gpio_lcd_bl  = {.port = NULL, .pin = BOARD_PIN_LCD_BL};
 /* SD Card Pins */
 const GpioPin gpio_sdcard_cs   = {.port = NULL, .pin = BOARD_PIN_SD_CS};
 const GpioPin gpio_sdcard_miso = {.port = NULL, .pin = BOARD_PIN_SD_MISO};
+const GpioPin gpio_sdcard_mosi = {.port = NULL, .pin = BOARD_PIN_SD_MOSI};
+const GpioPin gpio_sdcard_sck  = {.port = NULL, .pin = BOARD_PIN_SD_SCK};
 
 /* Touch Pins */
 const GpioPin gpio_touch_scl = {.port = NULL, .pin = BOARD_PIN_TOUCH_SCL};
