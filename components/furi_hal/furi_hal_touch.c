@@ -177,6 +177,7 @@ void furi_hal_touch_init(void) {
 
     touch_initialized = true;
     ESP_LOGI(TAG, "Touch init OK (I2C polling mode)");
+#endif /* BOARD_HAS_TOUCH */
 }
 
 bool furi_hal_touch_is_pressed(void) {
@@ -189,7 +190,6 @@ bool furi_hal_touch_is_pressed(void) {
     }
     return (finger_count > 0);
 }
-#endif /* BOARD_HAS_TOUCH */
 
 void furi_hal_touch_get_xy(uint16_t* x, uint16_t* y) {
     *x = 0;
