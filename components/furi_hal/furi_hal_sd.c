@@ -646,11 +646,7 @@ bool furi_hal_sd_is_present(void) {
 #if !BOARD_HAS_SD_CARD
     return false;
 #else
-    if(sd_host_conflicts_with(&furi_hal_spi_bus_external) ||
-       sd_host_conflicts_with(&furi_hal_spi_bus_subghz)) {
-        return false;
-    }
-
+    /* SD uses its own SPI3 host, independent from the SPI2 radio bus. */
     /* Without a detect pin, try init on demand and let the mount logic decide. */
     return true;
 #endif /* BOARD_HAS_SD_CARD */
