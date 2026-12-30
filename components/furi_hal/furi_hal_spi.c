@@ -34,7 +34,7 @@ FuriHalSpiBus furi_hal_spi_bus_external = {
 
 FuriHalSpiBus furi_hal_spi_bus_subghz = {
 #if BOARD_CC1101_SPI_SHARED
-    /* T-Embed: CC1101 shares SPI2_HOST with LCD+SD, CS-muxed */
+    /* ZeroX32: CC1101 and NRF24 share SPI2_HOST with independent CS lines */
     .host_id = SPI2_HOST,
     .bitbang = false,
 #else
@@ -74,8 +74,7 @@ FuriHalSpiBusHandle furi_hal_spi_bus_handle_subghz = {
     .mode = 0,
 };
 
-/* NRF24 sits on the same SPI bus as the SubGhz / CC1101 (T-Embed) but uses its
- * own CS pin -- both devices can be parallel-attached and CS-muxed on the bus. */
+/* ZeroX32 NRF24 shares the CC1101 SPI2 bus and uses its own CSN GPIO. */
 FuriHalSpiBusHandle furi_hal_spi_bus_handle_nrf24 = {
     .bus = &furi_hal_spi_bus_subghz,
     .miso = &gpio_ext_pa6,
