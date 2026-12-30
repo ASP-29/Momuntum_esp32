@@ -1,3 +1,10 @@
+/* Select a native monochrome backend for SH1106 boards; retain the
+ * existing esp_lcd/ST7789 backend unchanged for color LCD boards. */
+#include "boards/board.h"
+
+#if defined(BOARD_DISPLAY_SH1106)
+#include "furi_hal_display_sh1106.inc"
+#else
 /**
  * @file furi_hal_display.c
  * Display HAL — board-driven configuration via boards/board.h
@@ -543,3 +550,5 @@ void furi_hal_display_set_bg_color(uint16_t color) {
 uint16_t furi_hal_display_get_bg_color(void) {
     return bg_color;
 }
+
+#endif /* BOARD_DISPLAY_SH1106 */
