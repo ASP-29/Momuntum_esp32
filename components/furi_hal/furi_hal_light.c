@@ -124,6 +124,10 @@ static void furi_hal_light_ws2812_init(void) {
 #endif
 
 void furi_hal_light_init(void) {
+#if defined(BOARD_DISPLAY_SH1106)
+    /* SH1106 OLED has no backlight pin; avoid configuring GPIO 65535 as LEDC. */
+    ESP_LOGI(TAG, "Backlight skipped for monochrome OLED");
+#else
     /* Release any deep-sleep GPIO hold on the backlight pin. The power-off path
      * latches this pin LOW with gpio_hold so the backlight stays off in deep
      * sleep; the latch survives the deep-sleep wake reset, so we must clear it
@@ -153,6 +157,7 @@ void furi_hal_light_init(void) {
     ESP_ERROR_CHECK(ledc_channel_config(&channel_conf));
 
     ESP_LOGI(TAG, "Backlight PWM initialized on GPIO%d", gpio_lcd_bl.pin);
+#endif /* !BOARD_DISPLAY_SH1106 */
 
 #ifdef BOARD_PIN_WS2812_DATA
     furi_hal_light_ws2812_init();
@@ -160,6 +165,7 @@ void furi_hal_light_init(void) {
 }
 
 void furi_hal_light_set(Light light, uint8_t value) {
+#if !defined(BOARD_DISPLAY_SH1106)
     if(light & LightBacklight) {
         ledc_set_duty(
             BACKLIGHT_LEDC_SPEED,
@@ -167,6 +173,7 @@ void furi_hal_light_set(Light light, uint8_t value) {
             furi_hal_light_backlight_duty_from_value(value));
         ledc_update_duty(BACKLIGHT_LEDC_SPEED, BACKLIGHT_LEDC_CHANNEL);
     }
+#endif
 #ifdef BOARD_PIN_WS2812_DATA
     bool rgb_changed = false;
     if(light & LightRed)   { led_r = value; rgb_changed = true; }
