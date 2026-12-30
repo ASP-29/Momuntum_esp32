@@ -423,4 +423,19 @@ void furi_hal_speaker_set_volume(float volume) {
 void furi_hal_speaker_stop(void) {
 }
 
+/* PCM API stubs: keep the firmware API complete when no speaker is fitted. */
+bool furi_hal_speaker_pcm_start(void) {
+    return false;
+}
+
+size_t furi_hal_speaker_pcm_write(const int16_t* mono, size_t samples, uint32_t timeout_ms) {
+    (void)mono;
+    (void)samples;
+    (void)timeout_ms;
+    return 0;
+}
+
+void furi_hal_speaker_pcm_stop(void) {
+}
+
 #endif /* BOARD_HAS_SPEAKER */
