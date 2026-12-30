@@ -12,6 +12,7 @@
 #include <esp_log.h>
 #include <esp_err.h>
 #include <driver/i2c.h>
+#include <freertos/FreeRTOS.h>
 
 static const char* TAG = "FuriHalSH1106";
 static bool display_ready = false;
