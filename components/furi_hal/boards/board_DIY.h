@@ -1,0 +1,65 @@
+/**
+ * @file board_DIY.h
+ * @brief ZeroX32 custom board profile.
+ *
+ * MCU:      ESP32-S3 N16R8 (16 MB Flash, 8 MB Octal PSRAM)
+ * Display:  SH1106 128x64 monochrome via I2C
+ * Input:    6 active-low GPIO buttons with internal pull-ups
+ */
+
+#pragma once
+
+/* ---- Board metadata ---- */
+#define BOARD_NAME          "ZeroX32"
+#define BOARD_ID            "zerox32"
+#define BOARD_TARGET        "esp32s3"
+
+/* ---- Six-button input ---- */
+#define BOARD_PIN_BTN_UP    38
+#define BOARD_PIN_BTN_DOWN  4
+#define BOARD_PIN_BTN_LEFT  6
+#define BOARD_PIN_BTN_RIGHT 8
+#define BOARD_PIN_BTN_OK    47
+#define BOARD_PIN_BTN_BACK  48
+
+#define BOARD_HAS_BUTTONS   1
+#define BOARD_HAS_ENCODER   0
+#define BOARD_PIN_BUTTON_BOOT UINT16_MAX
+#define BOARD_PIN_BATTERY_ADC UINT16_MAX
+
+/* ---- OLED: SH1106, I2C ---- */
+#define BOARD_DISPLAY_SH1106       1
+#define BOARD_DISPLAY_MONOCHROME   1
+#define BOARD_DISPLAY_I2C_ADDR     0x3C
+#define BOARD_PIN_DISPLAY_SDA      18
+#define BOARD_PIN_DISPLAY_SCL      17
+#define BOARD_DISPLAY_I2C_PORT     I2C_NUM_0
+#define BOARD_DISPLAY_I2C_FREQ_HZ  400000
+#define BOARD_DISPLAY_WIDTH        128
+#define BOARD_DISPLAY_HEIGHT       64
+
+/* Keep common resolution aliases for code that expects LCD dimensions. */
+#define BOARD_LCD_H_RES            128
+#define BOARD_LCD_V_RES            64
+
+/* ---- Features confirmed for this first hardware profile ---- */
+#define BOARD_HAS_TOUCH       0
+#define BOARD_HAS_SD_CARD     0
+#define BOARD_HAS_BLE         1
+#define BOARD_HAS_RGB_LED     0
+#define BOARD_HAS_VIBRO       0
+#define BOARD_HAS_SPEAKER     0
+#define BOARD_HAS_IR          0
+#define BOARD_HAS_IBUTTON     0
+#define BOARD_HAS_RFID        0
+#define BOARD_HAS_NFC         0
+#define BOARD_HAS_SUBGHZ      0
+#define BOARD_HAS_NRF24       0
+
+/* No ST7789/LCD SPI interface is present on ZeroX32. */
+#define BOARD_PIN_LCD_MOSI    UINT16_MAX
+#define BOARD_PIN_LCD_SCLK    UINT16_MAX
+#define BOARD_PIN_LCD_DC      UINT16_MAX
+#define BOARD_PIN_LCD_CS      UINT16_MAX
+#define BOARD_PIN_LCD_RST     UINT16_MAX
+#define BOARD_PIN_LCD_BL      UINT16_MAX
